@@ -1,0 +1,218 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f4f7f4;
+  color: #193832;
+  font:
+    15px/1.65 "Microsoft YaHei",
+    system-ui,
+    sans-serif;
+}
+header {
+  background: white;
+  border-bottom: 1px solid #dce5df;
+}
+header > div,
+main {
+  width: min(100% - 40px, 1000px);
+  margin: auto;
+}
+header > div,
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+header > div {
+  padding: 16px 0;
+}
+a,
+button {
+  color: #146552;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 650;
+}
+header span {
+  background: #e9f6ee;
+  color: #186448;
+  padding: 3px 10px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+h1 {
+  font-size: 30px;
+  letter-spacing: -0.03em;
+  margin: 28px 0 4px;
+}
+h2 {
+  font-size: 18px;
+  margin: 0;
+}
+p,
+small,
+footer {
+  color: #546d64;
+  margin: 6px 0 18px;
+}
+form {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 18px;
+}
+section {
+  min-width: 0;
+  background: white;
+  border: 1px solid #dce5df;
+  border-radius: 18px;
+  padding: 24px;
+}
+button,
+textarea,
+select {
+  font: inherit;
+}
+button {
+  background: #e9f5ee;
+  border: 0;
+  font-size: 14px;
+  border-radius: 9px;
+  padding: 8px 12px;
+}
+button:hover,
+a:hover {
+  filter: brightness(0.85);
+}
+button:disabled {
+  opacity: 0.6;
+}
+label {
+  font-weight: 600;
+  display: block;
+  margin: 18px 0 6px;
+}
+.drop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  min-height: 145px;
+  padding: 12px;
+  cursor: pointer;
+  text-align: center;
+  border: 1px dashed #74a994;
+  border-radius: 12px;
+  background: #f8fbf9;
+  position: relative;
+}
+.drop:hover,
+.drop:focus-within {
+  background: #e7f5ee;
+  outline: 2px solid #268771;
+}
+.drop input {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.drop small {
+  font-weight: 400;
+  margin: 4px 0;
+}
+.drop b {
+  color: #176552;
+}
+canvas {
+  max-width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+}
+textarea,
+select {
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 1px solid #cfded5;
+  display: block;
+  width: 100%;
+  resize: vertical;
+  color: inherit;
+  background: white;
+}
+textarea:focus,
+select:focus {
+  outline: 2px solid #268771;
+}
+#help,
+#status,
+.confirm,
+footer,
+#error,
+#result p {
+  font-size: 13px;
+}
+.confirm {
+  display: flex;
+  font-weight: 400;
+  gap: 8px;
+  align-items: flex-start;
+  color: #52655d;
+}
+.confirm input {
+  accent-color: #146552;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+#submit {
+  width: 100%;
+  font-size: 16px;
+  padding: 12px;
+  background: #105c4a;
+  color: #fff;
+  margin: 12px 0;
+}
+#error {
+  color: #993814;
+}
+#error:empty {
+  display: none;
+}
+#result {
+  background: #f5faf7;
+  padding: 16px;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+pre {
+  white-space: pre-wrap;
+  font: inherit;
+}
+footer {
+  margin: 18px 0 36px;
+}
+@media (max-width: 725px) {
+  form {
+    grid-template-columns: 1fr;
+  }
+  section {
+    padding: 16px;
+  }
+  main,
+  header > div {
+    width: calc(100% - 24px);
+  }
+  h1 {
+    font-size: 25px;
+    margin-top: 16px;
+  }
+  .heading button {
+    padding: 7px;
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "RelayDesk 协作台"
+  short_description: "由 Codex 拆分任务，在本机验收结果并集中审查失败项"
+  default_prompt: "用 $relaydesk 在本机核对预算，按任务类型选择开发或审查，保留付费确认并汇报异常。"

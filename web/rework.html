@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>返工成本对照 · 接力</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="stylesheet" href="/rework.css" />
+    <script defer src="/rework.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="/" id="back">← 返回协作台</a
+        ><span>接力　/　多模型协作台</span>
+      </nav>
+    </header>
+    <main>
+      <div class="kicker">离线实验 010　·　不调用模型</div>
+      <h1>返工后，协作还能省多少？</h1>
+      <p>
+        用批次 009 的六文件项目做对照。勾选出错的模块，比较两种修法各要用多少
+        Codex 积分。
+      </p>
+      <div role="alert" id="error"></div>
+      <div id="layout" hidden>
+        <section class="controls panel">
+          <div class="top">
+            <h2>哪些地方出错了</h2>
+            <button type="button" id="reset">重置</button>
+          </div>
+          <div id="modules"></div>
+          <div class="top">
+            <label for="extra">额外未缓存输入</label
+            ><output id="tokens" for="extra"></output>
+          </div>
+          <input
+            id="extra"
+            type="range"
+            min="0"
+            max="3000"
+            step="50"
+            value="0"
+          />
+          <p class="small">
+            模拟审查时多读的日志、上下文或说明。默认没有额外输入。
+          </p>
+        </section>
+        <section class="comparison panel">
+          <div class="top">
+            <h2>Codex 折算积分</h2>
+            <span class="pill">数值越低越省</span>
+          </div>
+          <div id="outcome" aria-live="polite"></div>
+          <div id="chart"></div>
+          <p id="threshold"></p>
+        </section>
+      </div>
+      <section class="report panel" id="report" hidden>
+        <h2>实际跑过的测试</h2>
+        <p id="tested"></p>
+        <ul id="explain"></ul>
+        <details>
+          <summary>这笔账怎么算</summary>
+          <p>
+            009 原始记录中，独立开发为 2.48632 分，首次审查无需修改为 2.00972
+            分。010
+            在项目副本中人为放入错误，拿已验证过的函数体或逐行补丁回放修复。只有测试结果来自执行，修改后的积分是估算值。
+          </p>
+          <p>
+            按 009 留档的每百万 token 费率，未缓存输入 200 分、缓存输入 10
+            分、输出 1,000 分。假定一次完成审查和修正，缓存保持 8,832 个
+            token。使用 o200k_base
+            估算提示和回复相对原样本的长度变化，计入失败提示。滑块额外输入只加在协作组。
+          </p>
+          <p>
+            函数沿用原始回复的缩进，逐行补丁用紧凑 JSON。两者都用紧凑格式时，四处错误且无额外输入的场景中，重写函数预计多用 4.67%，逐行修复预计节省 12.54%。
+          </p>
+          <p>
+            如果第二次单独调用
+            Codex，还会产生新的上下文开销。未计入重新开会话、额外工具、再次尝试或开发者时间。所有比例仅衡量折算积分，不能换算为五小时额度。
+          </p>
+        </details>
+      </section>
+      <footer>
+        基于固定样例的推算　·　无新增 DeepSeek 费用　·　未改动原项目
+      </footer>
+    </main>
+  </body>
+</html>

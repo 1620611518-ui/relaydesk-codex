@@ -1,0 +1,189 @@
+{
+  "title": "订单与预约规则 · 批次 004 接手复核",
+  "tasks": [
+    {
+      "title": "修正免邮门槛",
+      "goal": "满 100 元免邮，其他订单运费 6 元",
+      "file": "shipping.py",
+      "args": [
+        "x"
+      ],
+      "before": "0 if x > 100 else 6",
+      "cases": [
+        [
+          99,
+          6
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          101,
+          0
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "answers": [
+        "0 if x >= 100 else 6"
+      ]
+    },
+    {
+      "title": "排除相邻预约冲突",
+      "goal": "判断左闭右开时间段 [a,b) 和 [c,d) 是否冲突，本次假设空区间不产生冲突",
+      "file": "booking.py",
+      "args": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "before": "a < d and c < b",
+      "cases": [
+        [
+          0,
+          3,
+          3,
+          6,
+          false
+        ],
+        [
+          3,
+          6,
+          0,
+          3,
+          false
+        ],
+        [
+          0,
+          3,
+          2,
+          6,
+          true
+        ],
+        [
+          1,
+          2,
+          0,
+          5,
+          true
+        ],
+        [
+          2,
+          2,
+          1,
+          3,
+          false
+        ],
+        [
+          1,
+          3,
+          2,
+          2,
+          false
+        ],
+        [
+          0,
+          3,
+          0,
+          3,
+          true
+        ]
+      ],
+      "answers": [
+        "a < b and c < d and a < d and c < b"
+      ]
+    },
+    {
+      "title": "处理跨日计时",
+      "goal": "根据 24 小时制的起止小时计算时长，跨日则加 24 小时。起止相同计 0 小时，只处理不足 24 小时的整数时长",
+      "file": "duration.py",
+      "args": [
+        "start",
+        "end"
+      ],
+      "before": "end - start if end > start else end - start + 24",
+      "cases": [
+        [
+          23,
+          1,
+          2
+        ],
+        [
+          10,
+          14,
+          4
+        ],
+        [
+          8,
+          8,
+          0
+        ],
+        [
+          23,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          23
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "answers": [
+        "(end - start) % 24"
+      ]
+    },
+    {
+      "title": "核算跨日费用",
+      "goal": "每小时 3 元",
+      "depends": [
+        3
+      ],
+      "file": "charge.py",
+      "args": [
+        "hours"
+      ],
+      "before": "hours * 2",
+      "cases": [
+        [
+          2,
+          6
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          23,
+          69
+        ]
+      ],
+      "answers": [
+        "hours * 3"
+      ]
+    },
+    {
+      "title": "整理验收用例清单",
+      "kind": "report",
+      "depends": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ]
+}

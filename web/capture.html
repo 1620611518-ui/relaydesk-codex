@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>图文任务 · 接力</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="stylesheet" href="/capture.css" />
+    <script defer src="/capture.js"></script>
+  </head>
+  <body>
+    <header>
+      <div><a href="/">← 返回协作台</a><span>本机处理 · ¥0</span></div>
+    </header>
+    <main>
+      <h1>图文任务</h1>
+      <p>
+        粘贴截图或输入文字，交给 Codex 复核。也可以先用图里的数据检查已有候选。
+      </p>
+      <form id="form">
+        <section>
+          <div class="heading">
+            <h2>1　准备材料</h2>
+            <button type="button" id="demo">试用示例截图</button>
+          </div>
+          <label class="drop" id="drop" for="upload">
+            <canvas id="preview" hidden></canvas
+            ><b id="pick">选择截图或按 Ctrl + V 粘贴</b>
+            <small>PNG、JPG、WebP，最大 12 MB</small>
+            <input
+              id="upload"
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+          /></label>
+          <p id="status" role="status">
+            Windows 在本机识别文字，不保存原图。识别后请核对数字和符号。
+          </p>
+          <label for="material">核对文字</label>
+          <textarea
+            id="material"
+            maxlength="6000"
+            rows="7"
+            spellcheck="false"
+            required
+            placeholder="也可直接粘贴需求、报错信息或测试数据。"
+          ></textarea>
+        </section>
+        <section>
+          <h2>2　安排复核</h2>
+          <label for="target">复核方式</label>
+          <select id="target">
+            <option value="">由 Codex 阅读材料</option>
+          </select>
+          <p id="help"></p>
+          <label for="goal">要解决什么问题？</label>
+          <textarea
+            id="goal"
+            rows="4"
+            maxlength="450"
+            required
+            placeholder="例如，判断报错原因，给出最小修改和验证方法。"
+          ></textarea>
+          <label class="confirm"
+            ><input
+              type="checkbox"
+              id="confirmed"
+              required
+            />我已核对材料，删除了密钥和个人信息，同意将以上文字保存到本机看板。</label
+          >
+          <button id="submit" type="submit">保存图文任务</button>
+          <p id="error" role="alert"></p>
+          <div id="result" hidden>
+            <strong id="outcome"></strong>
+            <p>
+              在本工作区的 Codex 对话中发送下方这句话。保存后不会自动启动模型。
+            </p>
+            <pre id="prompt"></pre>
+            <div class="heading">
+              <button id="copy" type="button">复制接手指令</button
+              ><a id="open">查看批次 →</a>
+            </div>
+          </div>
+        </section>
+      </form>
+      <footer>
+        本机图文入口只保留文字。需要分析图表、颜色或布局时，请将原图直接附在
+        Codex 对话中。
+      </footer>
+    </main>
+  </body>
+</html>

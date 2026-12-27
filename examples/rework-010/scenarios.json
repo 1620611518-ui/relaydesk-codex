@@ -1,0 +1,369 @@
+{
+  "source": "009",
+  "scope": "offline",
+  "direct": 2.48632,
+  "anchor": 2.00972,
+  "cached": 8832,
+  "control": {
+    "public": 9,
+    "independent": 8167,
+    "failed": 0,
+    "groups": {}
+  },
+  "faults": [
+    {
+      "name": "periods.py",
+      "title": "跨天计时",
+      "detail": "结束时间传入 True 时，必须拒绝把布尔值当成第 1 分钟。"
+    },
+    {
+      "name": "tariff.py",
+      "title": "会员收费",
+      "detail": "会员使用 146 分钟，790.5 分应向上取到 791 分。"
+    },
+    {
+      "name": "ledger.py",
+      "title": "重复订单",
+      "detail": "同一个人重复提交同一订单号，结束时间变更也要报错。"
+    },
+    {
+      "name": "invoice.py",
+      "title": "账单排序",
+      "detail": "按天数排账单时，第 2 天必须在第 10 天前。"
+    }
+  ],
+  "rows": [
+    {
+      "mask": 1,
+      "files": [
+        "periods.py"
+      ],
+      "detected": 1,
+      "full": {
+        "input": 18441,
+        "output": 123,
+        "credits": 2.13312,
+        "saved": 14.206,
+        "headroom": 1766.0
+      },
+      "line": {
+        "input": 18436,
+        "output": 55,
+        "credits": 2.06412,
+        "saved": 16.981,
+        "headroom": 2111.0
+      }
+    },
+    {
+      "mask": 2,
+      "files": [
+        "tariff.py"
+      ],
+      "detected": 354,
+      "full": {
+        "input": 18436,
+        "output": 117,
+        "credits": 2.12612,
+        "saved": 14.487,
+        "headroom": 1801.0
+      },
+      "line": {
+        "input": 18431,
+        "output": 39,
+        "credits": 2.04712,
+        "saved": 17.665,
+        "headroom": 2196.0
+      }
+    },
+    {
+      "mask": 4,
+      "files": [
+        "ledger.py"
+      ],
+      "detected": 5,
+      "full": {
+        "input": 18452,
+        "output": 278,
+        "credits": 2.29032,
+        "saved": 7.883,
+        "headroom": 980.0
+      },
+      "line": {
+        "input": 18447,
+        "output": 32,
+        "credits": 2.04332,
+        "saved": 17.817,
+        "headroom": 2215.0
+      }
+    },
+    {
+      "mask": 8,
+      "files": [
+        "invoice.py"
+      ],
+      "detected": 584,
+      "full": {
+        "input": 18440,
+        "output": 96,
+        "credits": 2.10592,
+        "saved": 15.3,
+        "headroom": 1902.0
+      },
+      "line": {
+        "input": 18435,
+        "output": 45,
+        "credits": 2.05392,
+        "saved": 17.391,
+        "headroom": 2162.0
+      }
+    },
+    {
+      "mask": 3,
+      "files": [
+        "periods.py",
+        "tariff.py"
+      ],
+      "detected": 355,
+      "full": {
+        "input": 18450,
+        "output": 234,
+        "credits": 2.24592,
+        "saved": 9.669,
+        "headroom": 1202.0
+      },
+      "line": {
+        "input": 18445,
+        "output": 89,
+        "credits": 2.09992,
+        "saved": 15.541,
+        "headroom": 1932.0
+      }
+    },
+    {
+      "mask": 5,
+      "files": [
+        "periods.py",
+        "ledger.py"
+      ],
+      "detected": 8,
+      "full": {
+        "input": 18466,
+        "output": 395,
+        "credits": 2.41012,
+        "saved": 3.065,
+        "headroom": 381.0
+      },
+      "line": {
+        "input": 18461,
+        "output": 82,
+        "credits": 2.09612,
+        "saved": 15.694,
+        "headroom": 1951.0
+      }
+    },
+    {
+      "mask": 9,
+      "files": [
+        "periods.py",
+        "invoice.py"
+      ],
+      "detected": 585,
+      "full": {
+        "input": 18454,
+        "output": 213,
+        "credits": 2.22572,
+        "saved": 10.481,
+        "headroom": 1303.0
+      },
+      "line": {
+        "input": 18449,
+        "output": 95,
+        "credits": 2.10672,
+        "saved": 15.268,
+        "headroom": 1898.0
+      }
+    },
+    {
+      "mask": 6,
+      "files": [
+        "tariff.py",
+        "ledger.py"
+      ],
+      "detected": 359,
+      "full": {
+        "input": 18461,
+        "output": 389,
+        "credits": 2.40312,
+        "saved": 3.346,
+        "headroom": 416.0
+      },
+      "line": {
+        "input": 18456,
+        "output": 66,
+        "credits": 2.07912,
+        "saved": 16.378,
+        "headroom": 2036.0
+      }
+    },
+    {
+      "mask": 10,
+      "files": [
+        "tariff.py",
+        "invoice.py"
+      ],
+      "detected": 932,
+      "full": {
+        "input": 18449,
+        "output": 207,
+        "credits": 2.21872,
+        "saved": 10.763,
+        "headroom": 1338.0
+      },
+      "line": {
+        "input": 18444,
+        "output": 79,
+        "credits": 2.08972,
+        "saved": 15.951,
+        "headroom": 1983.0
+      }
+    },
+    {
+      "mask": 12,
+      "files": [
+        "ledger.py",
+        "invoice.py"
+      ],
+      "detected": 589,
+      "full": {
+        "input": 18465,
+        "output": 368,
+        "credits": 2.38292,
+        "saved": 4.159,
+        "headroom": 517.0
+      },
+      "line": {
+        "input": 18460,
+        "output": 72,
+        "credits": 2.08592,
+        "saved": 16.104,
+        "headroom": 2002.0
+      }
+    },
+    {
+      "mask": 7,
+      "files": [
+        "periods.py",
+        "tariff.py",
+        "ledger.py"
+      ],
+      "detected": 362,
+      "full": {
+        "input": 18475,
+        "output": 506,
+        "credits": 2.52292,
+        "saved": -1.472,
+        "headroom": -183.0
+      },
+      "line": {
+        "input": 18470,
+        "output": 116,
+        "credits": 2.13192,
+        "saved": 14.254,
+        "headroom": 1772.0
+      }
+    },
+    {
+      "mask": 11,
+      "files": [
+        "periods.py",
+        "tariff.py",
+        "invoice.py"
+      ],
+      "detected": 933,
+      "full": {
+        "input": 18463,
+        "output": 324,
+        "credits": 2.33852,
+        "saved": 5.945,
+        "headroom": 739.0
+      },
+      "line": {
+        "input": 18458,
+        "output": 129,
+        "credits": 2.14252,
+        "saved": 13.828,
+        "headroom": 1719.0
+      }
+    },
+    {
+      "mask": 13,
+      "files": [
+        "periods.py",
+        "ledger.py",
+        "invoice.py"
+      ],
+      "detected": 592,
+      "full": {
+        "input": 18479,
+        "output": 485,
+        "credits": 2.50272,
+        "saved": -0.66,
+        "headroom": -82.0
+      },
+      "line": {
+        "input": 18474,
+        "output": 122,
+        "credits": 2.13872,
+        "saved": 13.981,
+        "headroom": 1738.0
+      }
+    },
+    {
+      "mask": 14,
+      "files": [
+        "tariff.py",
+        "ledger.py",
+        "invoice.py"
+      ],
+      "detected": 937,
+      "full": {
+        "input": 18474,
+        "output": 479,
+        "credits": 2.49572,
+        "saved": -0.378,
+        "headroom": -47.0
+      },
+      "line": {
+        "input": 18469,
+        "output": 106,
+        "credits": 2.12172,
+        "saved": 14.664,
+        "headroom": 1823.0
+      }
+    },
+    {
+      "mask": 15,
+      "files": [
+        "periods.py",
+        "tariff.py",
+        "ledger.py",
+        "invoice.py"
+      ],
+      "detected": 940,
+      "full": {
+        "input": 18488,
+        "output": 596,
+        "credits": 2.61552,
+        "saved": -5.196,
+        "headroom": -646.0
+      },
+      "line": {
+        "input": 18483,
+        "output": 156,
+        "credits": 2.17452,
+        "saved": 12.541,
+        "headroom": 1559.0
+      }
+    }
+  ]
+}

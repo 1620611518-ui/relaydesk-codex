@@ -1,0 +1,70 @@
+{
+  "title": "自习室管理",
+  "tasks": [
+    {
+      "title": "剩余座位",
+      "file": "seats.py",
+      "goal": "计算剩余座位，超额时返回0",
+      "args": [
+        "total",
+        "used"
+      ],
+      "before": "total-used",
+      "cases": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          9,
+          1
+        ],
+        [
+          10,
+          10,
+          0
+        ],
+        [
+          10,
+          11,
+          0
+        ]
+      ],
+      "answers": [
+        "total-used if total>used else 0"
+      ]
+    },
+    {
+      "title": "学习积分",
+      "file": "points.py",
+      "goal": "每满30分钟奖励1分，最多5分",
+      "args": [
+        "minutes"
+      ],
+      "before": "minutes//30",
+      "cases": [
+        [
+          29,
+          0
+        ],
+        [
+          30,
+          1
+        ],
+        [
+          150,
+          5
+        ],
+        [
+          180,
+          5
+        ]
+      ],
+      "answers": [
+        "minutes//30 if minutes<150 else 5"
+      ]
+    }
+  ]
+}

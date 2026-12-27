@@ -1,0 +1,287 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  color: #183b32;
+  background: #f4f7f3;
+  font-variant-numeric: tabular-nums;
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+header {
+  background: #fff;
+  border-bottom: 1px solid #dbe7df;
+}
+nav,
+main {
+  width: min(calc(100% - 48px), 1040px);
+  margin: auto;
+}
+nav,
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+nav {
+  min-height: 60px;
+  font-size: 14px;
+}
+a,
+button {
+  color: #15684f;
+  text-decoration: none;
+  font-weight: 600;
+}
+a:hover,
+button:hover {
+  text-decoration: underline;
+}
+button {
+  font-size: 14px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 6px;
+}
+nav span,
+footer,
+.small,
+p {
+  color: #587169;
+}
+.kicker {
+  margin: 34px 0 7px;
+  color: #176849;
+  font-size: 13px;
+  font-weight: bold;
+}
+h1 {
+  font-size: clamp(24px, 4vw, 36px);
+  line-height: 1.3;
+  letter-spacing: -0.04em;
+  margin-bottom: 8px;
+}
+p,
+li {
+  font-size: 14px;
+  line-height: 1.7;
+}
+h2 {
+  font-size: 18px;
+  line-height: 1.35;
+}
+#layout:not([hidden]) {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 18px;
+  margin: 24px 0 18px;
+}
+.panel {
+  background: white;
+  border: 1px solid #dce7df;
+  border-radius: 16px;
+  padding: 24px;
+  min-width: 0;
+}
+#modules {
+  margin: 16px 0 20px;
+  display: grid;
+  gap: 8px;
+}
+#modules label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  padding: 12px;
+  border: 1px solid #dce7df;
+  border-radius: 9px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+#modules label:has(input:checked) {
+  background: #edf8f0;
+  border-color: #65a789;
+}
+code {
+  color: #587169;
+  font-size: 12px;
+  margin-left: auto;
+}
+input {
+  accent-color: #12644e;
+}
+input[type="checkbox"] {
+  height: 17px;
+  width: 17px;
+  margin: 0;
+}
+input[type="range"] {
+  width: 100%;
+  margin: 12px 0;
+}
+.top label,
+output,
+.pill {
+  font-size: 13px;
+}
+output,
+.top label {
+  font-weight: 600;
+}
+.small,
+footer {
+  font-size: 13px;
+}
+.pill {
+  padding: 3px 9px;
+  background: #eef5ef;
+  border-radius: 5px;
+}
+#outcome {
+  color: #fff;
+  background: #123f34;
+  border-radius: 11px;
+  padding: 16px 20px;
+  margin: 18px 0 20px;
+  line-height: 1.5;
+}
+#outcome strong {
+  font-size: 27px;
+  display: block;
+  color: #c3f48d;
+}
+#outcome.negative strong {
+  color: #ffd3ab;
+}
+#outcome span {
+  font-size: 13px;
+  display: block;
+}
+.line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.line strong {
+  font-size: 16px;
+}
+.line small {
+  margin-left: 5px;
+  color: #177755;
+}
+.line small.loss {
+  color: #aa471c;
+}
+progress {
+  width: 100%;
+  display: block;
+  height: 11px;
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 7px 0 16px;
+  background: #edf1ee;
+}
+progress::-webkit-progress-bar {
+  background: #edf1ee;
+}
+progress::-webkit-progress-value {
+  background: var(--bar);
+  border-radius: 12px;
+}
+progress::-moz-progress-bar {
+  background: var(--bar);
+}
+.direct {
+  --bar: #84938c;
+}
+.full {
+  --bar: #c38b39;
+}
+.linefix {
+  --bar: #168264;
+}
+#threshold,
+#tested {
+  margin-top: 10px;
+}
+ul {
+  padding-left: 20px;
+  margin: 8px 0 14px;
+}
+summary {
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #176849;
+}
+details {
+  border-top: 1px solid #e2e8e4;
+  padding-top: 14px;
+}
+details p {
+  margin-top: 10px;
+}
+footer {
+  padding: 20px 0 40px;
+}
+@media (max-width: 760px) {
+  nav,
+  main {
+    width: calc(100% - 26px);
+  }
+  #layout:not([hidden]) {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 16px 0 12px;
+  }
+  .panel {
+    padding: 16px;
+  }
+  .kicker {
+    margin: 22px 0 6px;
+  }
+  .top h2 {
+    font-size: 16px;
+  }
+  nav span {
+    font-size: 12px;
+  }
+  #modules label {
+    padding: 9px;
+  }
+  #modules {
+    margin: 12px 0 16px;
+  }
+  #outcome strong {
+    font-size: 23px;
+  }
+}
+@media (max-width: 360px) {
+  nav span {
+    display: none;
+  }
+  .pill {
+    font-size: 11px;
+  }
+  .line strong {
+    font-size: 15px;
+  }
+  #outcome {
+    padding: 12px;
+  }
+  #outcome strong {
+    font-size: 21px;
+  }
+}
